@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/_uploaded_arb_data.xlsx
+.streamlit/

@@ -1,0 +1,37 @@
+# Path to the live-updated Excel workbook (relative to project root or absolute)
+excel_path: data/arb_data.xlsx
+
+# Sheet names inside the workbook
+sheets:
+  index: Index
+  single_stock: SingleStock
+
+# Column mapping — adjust these if your Excel headers differ
+columns:
+  symbol: Symbol
+  contract: Contract
+  spot: Spot
+  futures: Futures
+  fair_value: FairValue
+  days_to_expiry: DaysToExpiry
+  interest_rate: InterestRate
+  dividend_yield: DividendYield
+  volume_spot: SpotVolume
+  volume_futures: FuturesVolume
+  last_updated: LastUpdated
+
+# Default market assumptions (used when Excel cells are blank)
+defaults:
+  interest_rate: 0.025      # 2.5% risk-free / funding rate (annual)
+  dividend_yield: 0.02      # 2% index dividend yield (annual)
+  transaction_cost_bps: 15  # round-trip cost in basis points
+
+# Arbitrage signal thresholds (mispricing as % of spot, annualized)
+thresholds:
+  index_watch: 0.30         # highlight yellow
+  index_action: 0.50        # highlight green (arb opportunity)
+  single_stock_watch: 0.50
+  single_stock_action: 0.80
+
+# Dashboard refresh interval in seconds
+refresh_seconds: 10
